@@ -1,0 +1,46 @@
+<div>
+  <nav class="navbar">
+    <h2>FeedSync Admin</h2>
+    <button class="dark-mode-btn" (click)="toggleTheme()">Toggle Dark Mode</button>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h1>Student Feedback Dashboard</h1>
+    </div>
+
+    <div class="stats">
+      <div><strong>Total Feedback:</strong> {{totalCount}}</div>
+      <div><strong>Average Rating:</strong> {{averageRating}} / 5</div>
+    </div>
+
+    <div class="controls">
+      <input type="text" placeholder="Search feedback..." [(ngModel)]="searchQuery" (ngModelChange)="applySearch()">
+      <select [(ngModel)]="selectedCourse" (ngModelChange)="applySearch()">
+        <option value="">All Courses</option>
+        <option *ngFor="let course of getCourses()" [value]="course">{{course}}</option>
+      </select>
+      <select [(ngModel)]="sortBy" (ngModelChange)="applySearch()">
+        <option value="date">Sort by Date</option>
+        <option value="rating">Sort by Rating</option>
+      </select>
+      <button class="btn-reset" (click)="resetFilters()" style="margin-left: 10px; padding: 5px 10px; cursor: pointer;">Reset</button>
+    </div>
+
+    <div *ngIf="filteredList.length === 0">
+      <p>No feedback found.</p>
+    </div>
+
+    <div class="feedback-item" *ngFor="let fb of filteredList">
+      <div class="feedback-content">
+        <h4>{{fb.studentName}} ({{fb.course}})</h4>
+        <p>"{{fb.comment}}"</p>
+        <small>Submitted on: {{fb.createdAt | date:'short'}}</small>
+      </div>
+      <div class="feedback-actions">
+        <span class="rating">{{fb.rating}} Stars</span>
+        <button class="btn-delete" (click)="deleteFeedback(fb._id)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

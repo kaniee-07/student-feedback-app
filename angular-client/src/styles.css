@@ -1,0 +1,23 @@
+body { font-family: Arial, sans-serif; background-color: #f4f4f4; color: #333; margin: 0; }
+.navbar { display: flex; justify-content: space-between; padding: 15px 30px; background-color: #fff; border-bottom: 1px solid #ddd; align-items: center;}
+.navbar h2 { margin: 0; color: #0056b3; }
+.container { max-width: 800px; margin: 30px auto; padding: 20px; background: white; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.header { text-align: center; margin-bottom: 20px; }
+.stats { display: flex; justify-content: space-around; margin-bottom: 30px; background: #e9ecef; padding: 15px; border-radius: 5px; font-size: 18px;}
+.controls { display: flex; gap: 15px; margin-bottom: 20px; }
+.controls input, .controls select { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+.feedback-item { border: 1px solid #ddd; padding: 15px; border-radius: 5px; margin-bottom: 15px; display: flex; justify-content: space-between; }
+.feedback-content { flex: 1; }
+.feedback-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; min-width: 100px; }
+.feedback-content h4 { margin: 0 0 5px 0; color: #0056b3; font-size: 18px;}
+.rating { font-weight: bold; color: #ffc107; font-size: 18px; }
+.btn-delete { background: #dc3545; color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 3px; font-size: 14px;}
+.dark-mode-btn { padding: 5px 10px; cursor: pointer; border: 1px solid #ccc; background: white; border-radius: 4px;}
+
+/* Simple dark mode */
+body.dark { background-color: #222; color: #eee; }
+body.dark .container, body.dark .navbar { background: #333; border-color: #444; }
+body.dark .stats { background: #444; }
+body.dark .feedback-item { border-color: #555; background: #2a2a2a; }
+body.dark .controls input, body.dark .controls select { background: #444; color: white; border-color: #555; }
+body.dark .dark-mode-btn { background: #444; color: white; border-color: #555; }
