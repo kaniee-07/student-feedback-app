@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ThemeContext } from '../context/ThemeContext';
 
 export default function Navbar() {
-  const { darkMode, toggleTheme } = useContext(ThemeContext);
+  const { isDarkMode, toggleTheme } = useContext(ThemeContext);
 
   return (
     <div className="navbar">
@@ -11,8 +11,9 @@ export default function Navbar() {
       <div className="nav-links">
         <Link to="/">Home</Link>
         <Link to="/feedback">Give Feedback</Link>
+        <a href="/admin">📊 Admin Dashboard</a>
         <button onClick={toggleTheme}>
-          {darkMode ? 'Light Theme' : 'Dark Theme'}
+          {isDarkMode ? 'Light Mode' : 'Dark Mode'}
         </button>
       </div>
     </div>

@@ -37,7 +37,8 @@ export function useFeedbackForm(initialState, onSuccess) {
     setMessage({ type: '', text: '' });
 
     try {
-      await axios.post('http://localhost:5000/api/feedback', form);
+      const baseUrl = window.location.hostname === 'localhost' ? 'http://localhost:5000' : '';
+      await axios.post(`${baseUrl}/api/feedback`, form);
       // Note: Using flushSync to force immediate UI update for the success message
       flushSync(() => {
         setMessage({ type: 'success', text: 'Thank you for your feedback!' });
@@ -47,7 +48,7 @@ export function useFeedbackForm(initialState, onSuccess) {
       if (onSuccess) onSuccess();
     } catch (err) {
       console.error('Feedback submission error:', err);
-      const errorMsg = err.response?.data?.error || 'Something went wrong. Try again.';
+      const errorMsg = err.response?.data?.error || `Error: ${err.message}`;
       
       // If server provides field-specific details, merge them into local errors
       if (err.response?.data?.details) {

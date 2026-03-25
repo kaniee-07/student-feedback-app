@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/admin/(.*)", "destination": "/angular-client/dist/angular-client/browser/$1" },
+    { "source": "/admin", "destination": "/angular-client/dist/angular-client/browser/index.html" },
+    { "source": "/((?!api|admin).*)", "destination": "/react-client/dist/$1" },
+    { "source": "/", "destination": "/react-client/dist/index.html" }
+  ]
+}

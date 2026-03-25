@@ -15,11 +15,15 @@ export interface Feedback {
   providedIn: 'root'
 })
 export class FeedbackService {
-  private apiUrl = 'http://localhost:5000/api/feedback';
+  private getBaseUrl() {
+    return window.location.hostname === 'localhost' ? 'http://localhost:5000' : '';
+  }
+  private apiUrl = this.getBaseUrl() + '/api/feedback';
 
   constructor(private http: HttpClient) { }
 
   getFeedbacks(): Observable<Feedback[]> {
+    console.log('Fetching feedback from:', this.apiUrl);
     return this.http.get<Feedback[]>(this.apiUrl);
   }
 

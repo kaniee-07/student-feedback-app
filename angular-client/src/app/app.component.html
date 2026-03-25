@@ -1,7 +1,10 @@
 <div>
   <nav class="navbar">
     <h2>FeedSync Admin</h2>
-    <button class="dark-mode-btn" (click)="toggleTheme()">Toggle Dark Mode</button>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <a href="/" style="color: #0056b3; text-decoration: none; font-weight: bold; padding: 5px 10px; border: 1px solid #ccc; border-radius: 4px;">📝 Student Portal</a>
+      <button class="dark-mode-btn" (click)="toggleTheme()">Toggle Dark Mode</button>
+    </div>
   </nav>
 
   <div class="container">
@@ -12,6 +15,14 @@
     <div class="stats">
       <div><strong>Total Feedback:</strong> {{totalCount}}</div>
       <div><strong>Average Rating:</strong> {{averageRating}} / 5</div>
+    </div>
+
+    <div *ngIf="apiError" class="alert alert-error" style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 4px; border: 1px solid #f5c6cb; margin-bottom: 20px;">
+      ⚠️ {{apiError}}
+    </div>
+
+    <div *ngIf="isLoading" style="text-align: center; padding: 20px;">
+      <p>CONNECTING TO SERVER... 🔄</p>
     </div>
 
     <div class="controls">
@@ -31,7 +42,7 @@
       <p>No feedback found.</p>
     </div>
 
-    <div class="feedback-item" *ngFor="let fb of filteredList">
+    <div class="feedback-item" *ngFor="let fb of feedbacks">
       <div class="feedback-content">
         <h4>{{fb.studentName}} ({{fb.course}})</h4>
         <p>"{{fb.comment}}"</p>

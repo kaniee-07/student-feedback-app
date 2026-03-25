@@ -20,7 +20,7 @@ export default function FeedbackForm() {
 
   const { form, errors, submitting, message, updateField, setRating, submitForm } = useFeedbackForm(
     { studentName: '', course: '', rating: 0, comment: '' },
-    () => setTimeout(() => navigate('/'), 2000)
+    () => setTimeout(() => navigate('/'), 1000)
   );
 
   useEffect(() => {

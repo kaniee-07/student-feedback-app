@@ -7,7 +7,7 @@ import { FeedbackService, Feedback } from './services/feedback.service';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, HttpClientModule],
   templateUrl: './app.component.html'
 })
 export class AppComponent implements OnInit {
@@ -21,6 +21,8 @@ export class AppComponent implements OnInit {
   totalCount = 0;
   averageRating = '0';
   isDark = false;
+  apiError = '';
+  isLoading = true;
 
   constructor(private api: FeedbackService, private zone: NgZone) {}
 
@@ -29,13 +31,24 @@ export class AppComponent implements OnInit {
   }
 
   loadData() {
-    this.api.getFeedbacks().subscribe(res => {
-      // Note: Using NgZone.run() to ensure UI updates if this was triggered outside Angular
-      this.zone.run(() => {
-        this.feedbacks = res;
-        this.applySearch();
-      });
+    this.isLoading = true;
+    this.apiError = '';
+    
+    this.api.getFeedbacks().subscribe({
+      next: (res) => {
+        this.zone.run(() => {
+          this.feedbacks = res;
+          this.applySearch();
+          this.isLoading = false;
+        });
+      },
+      error: (err) => {
+        console.error('API Error:', err);
+        this.apiError = 'Could not connect to server. Check if backend is running on port 5000.';
+        this.isLoading = false;
+      }
     });
+
     this.api.getAnalytics().subscribe(res => {
       this.totalCount = res.totalCount;
       this.averageRating = res.averageRating;
