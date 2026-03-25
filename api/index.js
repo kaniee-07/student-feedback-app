@@ -70,17 +70,9 @@ connectDB().then(async () => {
   }
 });
 
-async function startServer() {
-  console.log('--- SERVER STARTUP ---');
-  console.log('DB URI:', process.env.MONGODB_URI || 'default localhost');
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
-}
-
-if (process.env.NODE_ENV !== 'production') {
-  startServer();
-}
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
 
 module.exports = app;
 
