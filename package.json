@@ -5,7 +5,7 @@
   "scripts": {
     "build:api": "cd api && npm install",
     "build:react": "cd react-client && npm install && npm run build",
-    "build:angular": "cd angular-client && npm install && npm run build",
+    "build:angular": "cd angular-client && npm install && npm run build -- --base-href /admin/",
     "build": "npm run build:api && npm run build:react && npm run build:angular",
     "start": "node api/index.js"
   }
