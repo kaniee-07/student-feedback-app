@@ -29,15 +29,28 @@ const path = require('path');
 // Routes
 app.use('/api/feedback', feedbackRoutes);
 
+const fs = require('fs');
+
 // Serving Production Builds
-// React is the main app, Angular is the admin dashboard
 const reactDist = path.join(__dirname, '../react-client/dist');
-const angularDist = path.join(__dirname, '../angular-client/dist/angular-client/browser');
+
+// Try both possible Angular output paths
+let angularDist = path.join(__dirname, '../angular-client/dist/angular-client/browser');
+if (!fs.existsSync(angularDist)) {
+  angularDist = path.join(__dirname, '../angular-client/dist/angular-client');
+}
+console.log('React dist:', reactDist, '| exists:', fs.existsSync(reactDist));
+console.log('Angular dist:', angularDist, '| exists:', fs.existsSync(angularDist));
 
 // Serve Angular Dashboard on /admin
 app.use('/admin', express.static(angularDist));
 app.use('/admin', (req, res) => {
-  res.sendFile(path.join(angularDist, 'index.html'));
+  const indexPath = path.join(angularDist, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    res.sendFile(indexPath);
+  } else {
+    res.status(404).send('Admin dashboard not built yet. Run: npm run build:angular');
+  }
 });
 
 // Serve React App on root
