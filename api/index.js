@@ -36,16 +36,17 @@ const angularDist = path.join(__dirname, '../angular-client/dist/angular-client/
 
 // Serve Angular Dashboard on /admin
 app.use('/admin', express.static(angularDist));
-app.get('/admin*', (req, res) => {
+app.use('/admin', (req, res) => {
   res.sendFile(path.join(angularDist, 'index.html'));
 });
 
 // Serve React App on root
 app.use(express.static(reactDist));
-app.get('*', (req, res) => {
-  if (!req.path.startsWith('/api')) {
-    res.sendFile(path.join(reactDist, 'index.html'));
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api')) {
+    return next();
   }
+  res.sendFile(path.join(reactDist, 'index.html'));
 });
 
 // Global Error Handler
