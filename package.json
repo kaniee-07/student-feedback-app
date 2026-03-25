@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "Full stack feedback application",
   "scripts": {
-    "build:react": "npm install --prefix react-client && npm run build --prefix react-client",
-    "build:angular": "npm install --prefix angular-client && npm run build --prefix angular-client",
-    "build": "npm install --prefix api && npm run build:react && npm run build:angular",
+    "build:api": "cd api && npm install",
+    "build:react": "cd react-client && npm install && npm run build",
+    "build:angular": "cd angular-client && npm install && npm run build",
+    "build": "npm run build:api && npm run build:react && npm run build:angular",
     "start": "node api/index.js"
   }
 }
