@@ -5,7 +5,7 @@
   "scripts": {
     "build:react": "npm install --prefix react-client && npm run build --prefix react-client",
     "build:angular": "npm install --prefix angular-client && npm run build --prefix angular-client",
-    "build": "npm run build:react && npm run build:angular",
+    "build": "npm install --prefix api && npm run build:react && npm run build:angular",
     "start": "node api/index.js"
   }
 }
